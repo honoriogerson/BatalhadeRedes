@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetShield OS - LAN Battle Mode v2.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-overlay" class="overlay">
+        <div class="modal">
+            <h2>NETSHIELD: LAN BATTLE v2.0 (3 vs 1)</h2>
+            <p><strong>MODO BATALHA LOCAL:</strong> Partida de 3 minutos intensa!</p>
+            <p><strong>PENALIDADES:</strong> Se o vírus passar ou se o Firewall cometer um Falso Positivo, o tempo de análise do Firewall cai 1s (de 10s até o limite de 3s)!</p>
+            <p><strong>Habilidades Especiais:</strong> Clientes têm multiplicadores de uso único. O Firewall possui o Super Block!</p>
+            
+            <button class="btn" id="btn-start" style="padding: 10px 20px; font-size: 1.1rem; margin-top: 15px;">INICIAR CONFRONTO</button>
+            
+            <h3 style="margin-top: 20px; font-size: 0.9rem; text-align: left;">ÚLTIMOS CONFRONTOS (LOCALSTORAGE):</h3>
+            <div id="local-scoreboard" class="score-board"></div>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-title">[ root@lan-battle:~# monitor_network_clash ]</div>
+        <div class="stats-bar">
+            <div class="stat-item">TEMPO DE BATALHA: <span id="stat-time">03:00</span></div>
+            <div class="stat-item">TEMPO DE ANÁLISE: <span id="stat-current-timer" style="color: #ffaa00;">10s</span></div>
+            <div class="stat-item">INTEGRIDADE DO SERVIDOR: <span id="stat-hp">100%</span></div>
+            <div class="stat-item">SCORE DO FIREWALL: <span id="stat-score">0</span></div>
+        </div>
+    </header>
+
+    <div class="grid-battle">
+        
+        <div class="terminal-box">
+            <div class="terminal-header">guest@client-pc01:~$./send_packet</div>
+            <div class="terminal-body">
+                <input type="text" id="input-pc01" placeholder="Payload normal ou vírus..." class="terminal-input">
+                <button class="btn btn-send" onclick="sendManualPacket('PC-01', 'input-pc01')">Injetar Simples</button>
+                <div class="skills-row">
+                    <button id="skill-pc01-2x" class="btn btn-skill" onclick="sendBurstPacket('PC-01', 'input-pc01', 2, 'skill-pc01-2x')">Burst 2x</button>
+                    <button id="skill-pc01-5x" class="btn btn-skill" onclick="sendBurstPacket('PC-01', 'input-pc01', 5, 'skill-pc01-5x')">Burst 5x</button>
+                    <button id="skill-pc01-10x" class="btn btn-skill" onclick="sendBurstPacket('PC-01', 'input-pc01', 10, 'skill-pc01-10x')">Burst 10x</button>
+                </div>
+                <div id="log-pc01" class="mini-log"></div>
+            </div>
+        </div>
+
+        <div class="terminal-box">
+            <div class="terminal-header">guest@client-pc02:~$./send_packet</div>
+            <div class="terminal-body">
+                <input type="text" id="input-pc02" placeholder="Payload normal ou vírus..." class="terminal-input">
+                <button class="btn btn-send" onclick="sendManualPacket('PC-02', 'input-pc02')">Injetar Simples</button>
+                <div class="skills-row">
+                    <button id="skill-pc02-2x" class="btn btn-skill" onclick="sendBurstPacket('PC-02', 'input-pc02', 2, 'skill-pc02-2x')">Burst 2x</button>
+                    <button id="skill-pc02-5x" class="btn btn-skill" onclick="sendBurstPacket('PC-02', 'input-pc02', 5, 'skill-pc02-5x')">Burst 5x</button>
+                    <button id="skill-pc02-10x" class="btn btn-skill" onclick="sendBurstPacket('PC-02', 'input-pc02', 10, 'skill-pc02-10x')">Burst 10x</button>
+                </div>
+                <div id="log-pc02" class="mini-log"></div>
+            </div>
+        </div>
+
+        <div class="terminal-box">
+            <div class="terminal-header">guest@client-pc03:~$./send_packet</div>
+            <div class="terminal-body">
+                <input type="text" id="input-pc03" placeholder="Payload normal ou vírus..." class="terminal-input">
+                <button class="btn btn-send" onclick="sendManualPacket('PC-03', 'input-pc03')">Injetar Simples</button>
+                <div class="skills-row">
+                    <button id="skill-pc03-2x" class="btn btn-skill" onclick="sendBurstPacket('PC-03', 'input-pc03', 2, 'skill-pc03-2x')">Burst 2x</button>
+                    <button id="skill-pc03-5x" class="btn btn-skill" onclick="sendBurstPacket('PC-03', 'input-pc03', 5, 'skill-pc03-5x')">Burst 5x</button>
+                    <button id="skill-pc03-10x" class="btn btn-skill" onclick="sendBurstPacket('PC-03', 'input-pc03', 10, 'skill-pc03-10x')">Burst 10x</button>
+                </div>
+                <div id="log-pc03" class="mini-log"></div>
+            </div>
+        </div>
+
+        <div class="terminal-box alert-box">
+            <div class="terminal-header red-header">
+                <span>admin@netshield-firewall:~# DPI_filter</span>
+                <button id="btn-super-block" class="btn" style="float: right; font-size: 0.75rem; color: #ffaa00; border-color: #ffaa00;" onclick="triggerSuperBlock()">[F1] SUPER BLOCK</button>
+            </div>
+            <div class="terminal-body">
+                <div id="firewall-queue" class="firewall-scroll"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="server-footer">
+        <div class="server-header">/var/log/secure (Estado do Servidor Central)</div>
+        <div id="server-log" class="server-log-body"></div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
